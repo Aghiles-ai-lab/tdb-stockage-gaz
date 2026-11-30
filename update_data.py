@@ -81,8 +81,17 @@ def fetch_agsi_data(session, config, start_date, end_date):
             print(f"\n   ❌ Erreur API ({response.status_code}) : {response.text}")
             return None
 
-        data = response.json()
-        items = data.get("data", [])
+        try:
+            data = response.json()
+        except ValueError as exc:
+            print(f"\n   ❌ Réponse JSON invalide : {exc}")
+            return None
+
+        if not isinstance(data, dict):
+            print("\n   ❌ Format de réponse API inattendu.")
+            return None
+
+        items = data.get("data") or []
         if not items:
             break
 
@@ -98,7 +107,8 @@ def fetch_agsi_data(session, config, start_date, end_date):
                 }
             )
 
-        if page >= data.get("last_page", 1):
+        last_page = int(data.get("last_page") or 1)
+        if page >= last_page:
             break
         page += 1
         time.sleep(PAGE_DELAY_SEC)
@@ -183,6 +193,10 @@ def update_cache():
 
     if has_new_data or cache_cleaned:
         dfs = [df for df in [cache_df] + new_chunks if not df.empty]
+        if not dfs:
+            print("⚠️ Aucune donnée récupérée, cache non modifié.")
+            return cache_df, False
+
         updated_df = pd.concat(dfs, ignore_index=True)
         updated_df.drop_duplicates(subset=["perimeter", "date"], keep="last", inplace=True)
         updated_df.sort_values(["perimeter", "date"], inplace=True)
@@ -1014,6 +1028,10 @@ def main():
         p_data = build_perimeter_payload(df[df["perimeter"] == perimeter])
         if p_data:
             payload["perimeters"][perimeter] = p_data
+
+    if not payload["perimeters"]:
+        print("⚠️ Aucun périmètre exploitable.")
+        return
 
     with open(DASHBOARD_JSON, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
