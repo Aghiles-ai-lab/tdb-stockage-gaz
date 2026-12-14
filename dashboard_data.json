@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T22:57:12",
+  "generated_at": "2026-12-14T08:44:02",
   "perimeters": {
     "UE": {
       "meta": {
@@ -3331,7 +3331,7 @@
       "withdrawal": {
         "kpi": {
           "current_7d_gwh": 5823.0,
-          "latest_daily_gwh": 3952.0,
+          "latest_daily_gwh": 3949.0,
           "mean_5y_gwh": 5122.0,
           "gap_5y_gwh": 701.0,
           "prev_year_gwh": 3531.0,
@@ -3594,8 +3594,8 @@
             7249.9,
             7103.4,
             6610.4,
-            6166.3,
-            5823.2,
+            6166.2,
+            5822.7,
             null,
             null,
             null,
@@ -13683,9 +13683,9 @@
       "withdrawal": {
         "kpi": {
           "current_7d_gwh": 983.0,
-          "latest_daily_gwh": 321.0,
+          "latest_daily_gwh": 318.0,
           "mean_5y_gwh": 990.0,
-          "gap_5y_gwh": -7.0,
+          "gap_5y_gwh": -8.0,
           "prev_year_gwh": 369.0,
           "peak_7d_gwh": 1635.0,
           "peak_date": "2026-12-08"
@@ -13947,7 +13947,7 @@
             1571.4,
             1326.7,
             1116.0,
-            983.3,
+            982.8,
             null,
             null,
             null,
