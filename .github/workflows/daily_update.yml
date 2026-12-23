@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Installer Python
         uses: actions/setup-python@v5
@@ -41,14 +43,17 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add agsi_cache.parquet dashboard_data.json index.html
-          if ! git diff --staged --quiet; then
-            git commit -m "Mise à jour AGSI+ $(date +'%Y-%m-%d')"
-            git fetch origin main
-            git reset --soft origin/main
-            git add agsi_cache.parquet dashboard_data.json index.html
-            git commit --amend --no-edit
-            git push --force-with-lease origin HEAD:main
+          if git diff --staged --quiet; then
+            echo "Aucun changement à publier."
+            exit 0
           fi
+
+          git commit -m "Mise à jour AGSI+ $(date -u +'%Y-%m-%d')"
+          git fetch origin main
+          git reset --soft origin/main
+          git add agsi_cache.parquet dashboard_data.json index.html
+          git commit --amend --no-edit
+          git push --force-with-lease origin HEAD:main
 
       - name: Préparer la page web
         run: |
