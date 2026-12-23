@@ -37,7 +37,6 @@ jobs:
 
       - name: Sauvegarder les nouveaux fichiers
         run: |
-       
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
@@ -49,7 +48,7 @@ jobs:
             git add agsi_cache.parquet dashboard_data.json index.html
             git commit --amend --no-edit
             git push --force-with-lease origin HEAD:main
-          fi 
+          fi
 
       - name: Préparer la page web
         run: |
