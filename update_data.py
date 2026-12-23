@@ -1086,7 +1086,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-```
-
-Une fois `update_data.py` enregistré sur `main` avec ce bloc complet, vous pouvez relancer un nouveau **Run workflow** dans GitHub Actions.
