@@ -1,6 +1,3 @@
-Voici la version complète et corrigée du script, avec la réintégration de `HTML_TEMPLATE` (pour éviter le `NameError` lors de la génération de `index.html`) et le remplacement de `datetime.utcnow()` par `datetime.now(timezone.utc)`.
-
-```python
 import json
 import os
 import time
